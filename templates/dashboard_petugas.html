@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Petugas</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        color: #333;
+        text-align: center;
+        padding: 20px;
+      }
+
+      h1 {
+        color: #4caf50;
+      }
+
+      .btn-diagnosis,
+      .btn-cetak {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        text-align: center;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 20px 10px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+
+      .btn-diagnosis:hover,
+      .btn-cetak:hover {
+        background-color: #45a049;
+      }
+
+      #diagnosis-result {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-top: 30px;
+      }
+
+      .hasil-diagnosa h2 {
+        color: #4caf50;
+      }
+
+      ul {
+        list-style-type: disc;
+        padding-left: 20px;
+        text-align: left;
+      }
+
+      @media print {
+        .btn-cetak,
+        .btn-diagnosis {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dashboard Petugas</h1>
+
+    <!-- Tombol untuk mengarahkan ke halaman diagnosa -->
+    <a href="{{ url_for('diagnosis') }}" class="btn-diagnosis">
+      <button>Masukkan Diagnosis Baru</button>
+    </a>
+
+    <!-- Tombol untuk mencetak hasil diagnosa -->
+    <button onclick="window.print()" class="btn-cetak">
+      Cetak Hasil Diagnosa
+    </button>
+
+    <!-- Menampilkan hasil diagnosis -->
+    <div id="diagnosis-result">
+      {% if diagnosis %}
+      <div class="hasil-diagnosa">
+        {% for result in diagnosis %}
+        <h2>{{ result.disease }}</h2>
+        <p><strong>Deskripsi:</strong> {{ result.description }}</p>
+        <p><strong>Gejala yang Cocok:</strong></p>
+        <ul>
+          {% for symptom in result.matched_symptoms %}
+          <li>{{ symptom }}</li>
+          {% endfor %}
+        </ul>
+        <p><strong>Langkah Pengobatan:</strong></p>
+        <ul>
+          {% for treatment in result.treatment %}
+          <li>{{ treatment }}</li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

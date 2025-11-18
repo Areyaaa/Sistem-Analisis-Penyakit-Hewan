@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagnosa Hewan</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+        text-align: center;
+      }
+
+      h1 {
+        color: #4caf50;
+        margin-bottom: 20px;
+      }
+
+      h3 {
+        color: #333;
+      }
+
+      form {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      label {
+        font-size: 16px;
+        display: block;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+
+      div {
+        text-align: left;
+        margin-bottom: 15px;
+      }
+
+      input[type="checkbox"] {
+        margin-right: 10px;
+      }
+
+      button {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+
+      .symptom-list {
+        text-align: left;
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Diagnosa Hewan</h1>
+    <form method="POST" action="{{ url_for('diagnosis') }}">
+      <label for="animal">Nama Hewan:</label>
+      <input type="text" id="animal" name="animal" required />
+
+      <h3>Pilih Gejala:</h3>
+      <div class="symptom-list">
+        {% for symptom in symptoms %}
+        <div>
+          <input
+            type="checkbox"
+            id="{{ symptom }}"
+            name="symptoms"
+            value="{{ symptom }}"
+          />
+          <label for="{{ symptom }}">{{ symptom }}</label>
+        </div>
+        {% endfor %}
+      </div>
+
+      <button type="submit">Diagnosa</button>
+    </form>
+  </body>
+</html>

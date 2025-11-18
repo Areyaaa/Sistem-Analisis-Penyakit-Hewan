@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Diagnosa</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f9;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #4caf50;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        color: #333;
+      }
+
+      h4 {
+        color: #333;
+      }
+
+      ul {
+        text-align: left;
+        display: inline-block;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 10px;
+      }
+
+      button {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background-color 0.3s;
+      }
+
+      button:hover {
+        background-color: #45a049;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .result-container {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .action-buttons {
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Hasil Diagnosa untuk {{ animal }}</h1>
+
+    <div class="result-container">
+      {% if diagnosis %} {% for result in diagnosis %}
+      <h2>{{ result.disease }}</h2>
+      <p><strong>Deskripsi:</strong> {{ result.description }}</p>
+      <h4>Gejala yang Cocok:</h4>
+      <ul>
+        {% for symptom in result.matched_symptoms %}
+        <li>{{ symptom }}</li>
+        {% endfor %}
+      </ul>
+      <h4>Langkah Pengobatan:</h4>
+      <ul>
+        {% for step in result.treatment %}
+        <li>{{ step }}</li>
+        {% endfor %}
+      </ul>
+      <hr />
+      {% endfor %} {% else %}
+      <p>Tidak ada penyakit yang sesuai dengan gejala yang dipilih.</p>
+      {% endif %}
+    </div>
+
+    <div class="action-buttons">
+      <!-- Tombol untuk kembali ke dashboard petugas -->
+      <a href="{{ url_for('dashboard_petugas') }}">
+        <button>Kembali ke Dashboard Petugas</button>
+      </a>
+
+      <!-- Tombol untuk kembali ke halaman diagnosa -->
+      <a href="{{ url_for('diagnosis') }}">
+        <button>Kembali ke Diagnosa</button>
+      </a>
+    </div>
+  </body>
+</html>
